@@ -1,3 +1,6 @@
+
+// Prompt to get the user's name or default to nac
+
 let playerName = prompt("What is your name?");
 
 if (playerName === "" || playerName === "null") {
@@ -5,4 +8,17 @@ if (playerName === "" || playerName === "null") {
 }
 
 document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
-document.getElementById("playerLabel").textContent =playerName;
+document.getElementById("playerLabel").textContent = playerName;
+
+// Set scoring variables
+
+let playerWins = 0;
+let computerWins = 0;
+
+// Run the fade with the computer
+
+function playRound (playerChoice) {
+    console.log("Player has picked : " + playerChoice);
+}
+
+
