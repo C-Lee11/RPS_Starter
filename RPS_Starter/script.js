@@ -37,6 +37,11 @@ function playRound (playerChoice) {
         computerChoice = "scissors"
     }
     console.log("computer choice is: " + computerChoice)
+
+    // Show choice as an image on the screen
+    document.getElementById("playerImg").src = "images/" + playerChoice + ".svg";
+    document.getElementById("computerImg").src = "images/" + computerChoice + ".svg";
+
 }
 
 
