@@ -3,7 +3,7 @@
 
 let playerName = prompt("What is your name?");
 
-if (playerName === "" || playerName === "null") {
+if (playerName === "" || playerName === null) {
     playerName = "Nicholas Antonio Carmichael";
 }
 
@@ -18,30 +18,89 @@ let computerWins = 0;
 // Run the fade with the computer
 
 function playRound (playerChoice) {
-    console.log("Player has picked : " + playerChoice);
+    let choice = playerChoice.toLowerCase();
+    console.log("Player has picked : " + choice);
 
     // Get computer's choice
     let randomNumber = Math.floor(Math.random() * 3);
-    let computerChoice
+    let computerChoice;
 
-    if (randomNumber === 0) 
-    {
+    if (randomNumber === 0) {
         computerChoice = "rock";
     }
-    else if (randomNumber = 1) 
-    {
+    else if (randomNumber === 1) {
         computerChoice = "paper";
     }
-    else 
-    {
-        computerChoice = "scissors"
+    else {
+        computerChoice = "scissors";
     }
-    console.log("computer choice is: " + computerChoice)
+
+    console.log("computer choice is: " + computerChoice);
 
     // Show choice as an image on the screen
-    document.getElementById("playerImg").src = "images/" + playerChoice + ".svg";
+    document.getElementById("playerImg").src = "images/" + choice + ".svg";
     document.getElementById("computerImg").src = "images/" + computerChoice + ".svg";
 
+    let roundResult = "";
+
+    if (choice === computerChoice) {
+        roundResult = "It's a tie!";
+    }
+    else if (
+        (choice === "rock" && computerChoice === "scissors") ||
+        (choice === "paper" && computerChoice === "rock") ||
+        (choice === "scissors" && computerChoice === "paper")
+    ) {
+        playerWins = playerWins + 1;
+        roundResult = "You win this round!";
+    }
+    else {
+        computerWins = computerWins + 1;
+        roundResult = "The computer wins this round!";
+    }
+
+    document.getElementById("playerScore").textContent = playerWins;
+    document.getElementById("computerScore").textContent = computerWins;
+    document.getElementById("roundResult").textContent = roundResult;
+
+    if (playerWins === 2 || computerWins === 2) {
+        let winBanner = document.getElementById("winBanner");
+        let winMessage = document.getElementById("winMessage");
+
+        if (playerWins === 2) {
+            winMessage.textContent = playerName + " wins the series!";
+        }
+        else {
+            winMessage.textContent = "Computer wins the series!";
+        }
+
+        winBanner.classList.remove("d-none");
+        let buttons = document.querySelectorAll("#choiceButtons button");
+
+        for (let i = 0; i < buttons.length; i = i + 1) {
+            let button = buttons[i];
+            button.disabled = true;
+        }
+    }
 }
+
+document.getElementById("resetBtn").addEventListener("click", function () {
+    playerWins = 0;
+    computerWins = 0;
+
+    document.getElementById("playerScore").textContent = playerWins;
+    document.getElementById("computerScore").textContent = computerWins;
+    document.getElementById("roundResult").textContent = "Pick rock, paper or scissors to start.";
+    document.getElementById("playerImg").src = "images/mystery.svg";
+    document.getElementById("computerImg").src = "images/mystery.svg";
+    document.getElementById("winBanner").classList.add("d-none");
+
+    let buttons = document.querySelectorAll("#choiceButtons button");
+
+    for (let i = 0; i < buttons.length; i = i + 1) {
+        let button = buttons[i];
+        button.disabled = false;
+    }
+});
 
 
