@@ -56,23 +56,15 @@
             <div class="battle-characters">
 
                 <div class="character player-character">
-
-                    <!-- YOUR PLAYER CHARACTER IMAGE -->
-                    <img src="images/player.png" alt="Player character">
-
                     <div class="choice-card">
                         <h3>Your Choice</h3>
+                        <!-- script.js displays the image from the matching choice button here. -->
                         <img id="playerImg" src="images/mystery.svg" alt="Player choice">
                     </div>
-
                 </div>
 
 
                 <div class="character computer-character">
-
-                    <!-- YOUR COMPUTER CHARACTER IMAGE -->
-                    <img src="images/robot.png" alt="Computer character">
-
                     <div class="choice-card">
                         <h3>Computer's Choice</h3>
                         <img id="computerImg" src="images/mystery.svg" alt="Computer choice">
@@ -92,18 +84,19 @@
             <!-- PLAYER BUTTONS -->
             <section id="choiceButtons" class="choice-buttons">
 
-                <button onclick="playRound('Rock')" class="choice-button rock-button">
-                    <img src="images/rock.svg" alt="Rock">
+                <!-- Change these src paths to use different button images; the selected images also appear in the choice cards. -->
+                <button onclick="playRound('Rock')" class="choice-button rock-button" data-choice="rock">
+                    <img src="images/PatrickHouse.png" alt="Rock">
                     <span>Rock</span>
                 </button>
 
-                <button onclick="playRound('Paper')" class="choice-button paper-button">
-                    <img src="images/paper.svg" alt="Paper">
+                <button onclick="playRound('Paper')" class="choice-button paper-button" data-choice="paper">
+                    <img src="images/Screenshot 2026-12-11 100516.png" alt="Paper">
                     <span>Paper</span>
                 </button>
 
-                <button onclick="playRound('Scissors')" class="choice-button scissors-button">
-                    <img src="images/scissors.svg" alt="Scissors">
+                <button onclick="playRound('Scissors')" class="choice-button scissors-button" data-choice="scissors">
+                    <img src="images/Spatula.png" alt="Scissors">
                     <span>Scissors</span>
                 </button>
 

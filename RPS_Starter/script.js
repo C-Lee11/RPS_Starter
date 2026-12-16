@@ -37,9 +37,11 @@ function playRound (playerChoice) {
 
     console.log("computer choice is: " + computerChoice);
 
-    // Show choice as an image on the screen
-    document.getElementById("playerImg").src = "images/" + choice + ".svg";
-    document.getElementById("computerImg").src = "images/" + computerChoice + ".svg";
+    // Reuse each move's button image in the player and computer choice cards.
+    let playerChoiceImage = document.querySelector('#choiceButtons [data-choice="' + choice + '"] img').src;
+    let computerChoiceImage = document.querySelector('#choiceButtons [data-choice="' + computerChoice + '"] img').src;
+    document.getElementById("playerImg").src = playerChoiceImage;
+    document.getElementById("computerImg").src = computerChoiceImage;
 
     let roundResult = "";
 

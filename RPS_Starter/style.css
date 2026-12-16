@@ -1,449 +1,418 @@
-
-/* ==========================================
-   GENERAL SETTINGS
-   ========================================== */
+:root {
+    color-scheme: light;
+    --ocean-deep: #082c49;
+    --ocean: #0e5272;
+    --foam: #f5fbff;
+    --sunshine: #ffda62;
+    --ink: #12324a;
+}
 
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #ffffff;
-    color: #111111;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--ink);
+    background: linear-gradient(140deg, #eaf9f5, #cceaf0);
+    font-family: "Trebuchet MS", Arial, sans-serif;
 }
 
-
-/* ==========================================
-   NAVIGATION BAR
-   ========================================== */
-
 .site-nav {
-    width: 100%;
-    min-height: 75px;
-    background-color: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 25px;
     position: relative;
-    z-index: 10;
+    z-index: 2;
+    display: flex;
+    width: min(100% - 48px, 1440px);
+    min-height: 88px;
+    margin: 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 0;
 }
 
 .nav-title h2 {
-    font-size: 25px;
-    font-weight: 900;
     margin: 0;
+    color: var(--ocean-deep);
+    font-size: clamp(20px, 2.4vw, 29px);
+    font-weight: 1000;
+    letter-spacing: .035em;
 }
 
 .nav-title h3 {
-    font-size: 23px;
+    margin: 2px 0 0;
+    color: #168a9d;
+    font-size: clamp(12px, 1.6vw, 17px);
     font-weight: 900;
-    color: #f3d51b;
-    margin: 0;
-}
-
-.nav-title h3 span {
-    color: #b5aaa0;
-}
-
-.site-nav a {
-    text-decoration: none;
-    color: #222222;
-    font-size: 19px;
-    font-weight: bold;
-}
-
-.site-nav a:hover {
-    color: #e7a900;
-}
-
-/* Edition switch */
-
-.pc-edition {
-    display: inline;
+    letter-spacing: .14em;
 }
 
 .mobile-edition {
     display: none;
 }
 
+.site-nav a {
+    flex-shrink: 0;
+    padding: 11px 18px;
+    border: 2px solid rgba(8, 44, 73, .16);
+    border-radius: 999px;
+    color: var(--ocean-deep);
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background-color .18s ease, transform .18s ease;
+}
 
-/* ==========================================
-   GAME BACKGROUND
-   ========================================== */
+.site-nav a:hover {
+    transform: translateY(-2px);
+    background: white;
+}
+
+main:not(.info-page) {
+    padding: 0 24px 24px;
+}
 
 .game-arena {
-    min-height: 800px;
-    height: calc(100vh - 75px);
-    width: calc(100% - 60px);
-    max-width: 1600px;
-    margin: 0 auto;
-
     position: relative;
+    display: flex;
+    width: min(100%, 1440px);
+    min-height: min(800px, calc(100svh - 120px));
+    margin: 0 auto;
     overflow: hidden;
-
-    background-image: url("images/pc-game-background.jpg");
-    background-size: cover;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(28px, 4vw, 52px);
+    border: 0;
+    border-radius: 32px;
+    background-color: #087ba8;
+    /* Change this image path to replace the desktop game background. */
+    background-image:
+        linear-gradient(180deg, rgba(5, 37, 65, .28), rgba(4, 33, 54, .62)),
+        url("images/RPSpcBG.png");
     background-position: center;
-    background-repeat: no-repeat;
-
+    background-size: cover;
+    box-shadow: 0 24px 60px rgba(8, 44, 73, .22);
     text-align: center;
-    padding: 20px;
-    border-radius: 8px;
 }
-
-
-/* ==========================================
-   WELCOME MESSAGE
-   ========================================== */
 
 #greeting {
+    margin: 0 0 24px;
     color: white;
-    font-size: 38px;
-    font-weight: 900;
-    margin-top: 5px;
-    text-shadow: 2px 2px 5px #333333;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 1000;
+    letter-spacing: -.035em;
+    line-height: 1.1;
+    text-shadow: 0 3px 14px rgba(4, 29, 48, .55);
 }
-
-
-/* ==========================================
-   SCOREBOARD
-   ========================================== */
 
 .scoreboard {
     display: flex;
-    justify-content: center;
+    width: min(100%, 560px);
     align-items: center;
-
-    width: 100%;
-    max-width: 550px;
-
-    margin: 15px auto 0;
-    gap: 25px;
-
-    flex-wrap: nowrap;
+    justify-content: center;
+    gap: clamp(12px, 3vw, 30px);
 }
 
 .score-card {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    min-width: 140px;
     align-items: center;
-
-    flex: 0 1 150px;
-    min-width: 0;
-    gap: 8px;
-
-    color: white;
-    text-align: center;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 9px;
+    padding: 13px 20px;
+    border: 1px solid rgba(255, 255, 255, .65);
+    border-radius: 22px;
+    background: rgba(245, 251, 255, .92);
+    box-shadow: 0 10px 24px rgba(4, 29, 48, .16);
 }
 
 .score-card h2 {
-    font-size: 27px;
-    font-weight: bold;
+    max-width: 100%;
+    overflow: hidden;
+    margin: 0;
+    color: var(--ocean-deep);
+    font-size: clamp(15px, 2vw, 19px);
+    font-weight: 900;
+    text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .score-card p {
-    width: 80px;
-    height: 80px;
-    flex-shrink: 0;
-
-    border: 3px solid black;
-    border-radius: 50%;
-
-    background-color: white;
-    color: black;
-
-    font-size: 35px;
-    font-weight: bold;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
+    display: grid;
+    width: 52px;
+    height: 52px;
     margin: 0;
+    place-items: center;
+    border: 3px solid #d5edf1;
+    border-radius: 50%;
+    background: white;
+    color: var(--ocean-deep);
+    font-size: 27px;
+    font-weight: 1000;
 }
 
 .vs {
-    flex-shrink: 0;
-    font-size: 55px;
-    font-weight: 900;
-    color: #542323;
-    text-align: center;
+    color: var(--sunshine);
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: 1000;
+    text-shadow: 0 3px 8px rgba(4, 29, 48, .5);
 }
 
-
-/* ==========================================
-   PLAYER AND COMPUTER CHARACTERS
-   ========================================== */
-
 .battle-characters {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-
-    padding: 0 30px;
-    pointer-events: none;
+    width: min(100%, 760px);
+    margin: auto 0 14px;
+    align-items: stretch;
+    justify-content: center;
+    gap: clamp(14px, 4vw, 40px);
 }
 
 .character {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 200px;
-}
-
-.character > img {
-    width: 180px;
-    height: 190px;
-    object-fit: contain;
+    min-width: 0;
+    flex: 1 1 0;
+    justify-content: center;
 }
 
 .choice-card {
     display: flex;
-    flex-direction: column;
+    width: 100%;
+    min-height: 188px;
     align-items: center;
-    margin-bottom: 10px;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    border: 2px solid rgba(255, 255, 255, .72);
+    border-radius: 26px;
+    background: rgba(245, 251, 255, .94);
+    box-shadow: 0 14px 30px rgba(4, 29, 48, .2);
 }
 
 .choice-card h3 {
-    color: white;
-    font-size: 20px;
-    font-weight: bold;
-    text-shadow: 2px 2px 4px black;
+    margin: 0;
+    color: var(--ocean-deep);
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 900;
 }
 
 .choice-card img {
-    width: 90px;
-    height: 90px;
+    width: 104px;
+    height: 104px;
     object-fit: contain;
 }
 
-
-/* ==========================================
-   ROUND RESULT
-   ========================================== */
-
 .round-result {
-    position: absolute;
-    bottom: 185px;
-    left: 50%;
-    transform: translateX(-50%);
-
-    width: 90%;
-
+    display: grid;
+    width: min(100%, 620px);
+    min-height: 48px;
+    margin: 0 0 14px;
+    padding: 10px 18px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 999px;
+    background: rgba(5, 37, 62, .78);
     color: white;
-    font-size: 23px;
-    font-weight: bold;
-    text-shadow: 2px 2px 4px black;
+    font-size: clamp(14px, 1.8vw, 17px);
+    font-weight: 800;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
 }
 
-
-/* ==========================================
-   ROCK PAPER SCISSORS BUTTONS
-   ========================================== */
-
 .choice-buttons {
-    position: absolute;
-    bottom: 65px;
-    left: 50%;
-    transform: translateX(-50%);
-
     display: flex;
+    width: min(100%, 660px);
     justify-content: center;
-    gap: 20px;
-
-    width: 50%;
+    gap: clamp(10px, 2vw, 18px);
 }
 
 .choice-button {
-    width: 120px;
-    height: 125px;
-
-    border: 2px solid black;
-    border-radius: 25px;
-
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    min-width: 0;
+    min-height: 142px;
     align-items: center;
-    gap: 5px;
-
+    flex: 1 1 0;
+    justify-content: center;
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px;
+    border: 2px solid rgba(255, 255, 255, .8);
+    border-radius: 24px;
+    box-shadow: 0 10px 20px rgba(4, 29, 48, .2);
     cursor: pointer;
-    transition: transform 0.2s;
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
 }
 
-.choice-button:hover {
-    transform: scale(1.08);
+.choice-button:hover:not(:disabled) {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 26px rgba(4, 29, 48, .3);
+}
+
+.choice-button:active:not(:disabled) {
+    transform: translateY(-1px) scale(.98);
+}
+
+.choice-button:disabled {
+    cursor: not-allowed;
+    filter: grayscale(.25);
+    opacity: .6;
 }
 
 .choice-button img {
-    width: 75px;
-    height: 75px;
+    width: 82px;
+    height: 82px;
     object-fit: contain;
+    filter: drop-shadow(0 3px 2px rgba(19, 50, 74, .15));
 }
 
 .choice-button span {
+    color: var(--ocean-deep);
     font-size: 17px;
-    font-weight: bold;
-    color: black;
+    font-weight: 1000;
 }
 
 .rock-button {
-    background-color: #ff912d;
+    background: linear-gradient(145deg, #ffca7e, #ff9a57);
 }
 
 .paper-button {
-    background-color: #8ee5a5;
+    background: linear-gradient(145deg, #b4f1d0, #78d6a5);
 }
 
 .scissors-button {
-    background-color: #428dcc;
+    background: linear-gradient(145deg, #a5e8fa, #67c6eb);
 }
-
-
-/* ==========================================
-   WIN BANNER
-   ========================================== */
 
 .win-banner {
     position: absolute;
     z-index: 5;
-
-    top: 45%;
+    top: 50%;
     left: 50%;
+    width: min(80%, 460px);
+    padding: 30px;
     transform: translate(-50%, -50%);
-
-    background-color: white;
-    border: 4px solid black;
-    border-radius: 20px;
-
-    padding: 25px;
-    width: 80%;
-    max-width: 450px;
+    border: 3px solid white;
+    border-radius: 28px;
+    background: var(--foam);
+    box-shadow: 0 24px 80px rgba(3, 25, 43, .48);
 }
 
 .win-banner h2 {
-    font-weight: 900;
-    margin-bottom: 15px;
+    margin: 0 0 18px;
+    color: var(--ocean-deep);
+    font-size: 26px;
+    font-weight: 1000;
 }
 
 .reset-button {
-    padding: 12px 25px;
-    background-color: #ffcf28;
-    border: 2px solid black;
-    border-radius: 10px;
-    font-weight: bold;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--sunshine);
+    color: var(--ocean-deep);
+    font: inherit;
+    font-weight: 900;
     cursor: pointer;
+    transition: transform .18s ease, filter .18s ease;
 }
 
-
-/* ==========================================
-   FOOTER
-   ========================================== */
+.reset-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
 
 footer {
+    padding: 0 15px 15px;
+    color: #42677b;
+    font-size: 13px;
+    font-weight: 700;
     text-align: center;
-    padding: 15px;
-    background-color: white;
 }
 
 footer p {
     margin: 0;
 }
 
-
-/* ==========================================
-   HOW TO PLAY PAGE
-   ========================================== */
-
 .info-page {
-    min-height: calc(100vh - 125px);
-
-    width: calc(100% - 60px);
-    max-width: 1600px;
-    margin: 0 auto;
-
-    padding: 45px 5%;
-    text-align: center;
-
-    background-image: url("images/pc-info-background.jpg");
-    background-size: cover;
+    width: min(calc(100% - 48px), 1440px);
+    min-height: calc(100svh - 120px);
+    margin: 0 auto 24px;
+    padding: clamp(32px, 6vw, 72px);
+    border: 0;
+    border-radius: 32px;
+    background-color: #087ba8;
+    background-image:
+        linear-gradient(180deg, rgba(5, 37, 65, .34), rgba(4, 33, 54, .72)),
+        url("images/RPSpcBG.png");
     background-position: center;
-    background-repeat: no-repeat;
-
-    border-radius: 8px;
+    background-size: cover;
+    box-shadow: 0 24px 60px rgba(8, 44, 73, .22);
+    text-align: center;
 }
 
 .info-page > h1 {
-    font-size: 55px;
-    font-weight: 900;
+    margin: 0 0 34px;
     color: white;
-    margin-bottom: 30px;
-    text-shadow: 2px 2px 5px #555;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 1000;
+    text-shadow: 0 3px 14px rgba(4, 29, 48, .55);
 }
 
 .info-content {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    text-align: left;
 }
 
 .info-section {
-    padding: 15px;
+    padding: clamp(22px, 3vw, 34px);
+    border: 1px solid rgba(255, 255, 255, .72);
+    border-radius: 26px;
+    background: rgba(245, 251, 255, .94);
+    box-shadow: 0 14px 30px rgba(4, 29, 48, .2);
 }
 
 .info-section h2 {
-    font-size: 30px;
-    font-weight: 900;
-    color: white;
-    margin-bottom: 15px;
+    margin: 0 0 14px;
+    color: var(--ocean-deep);
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 1000;
 }
 
 .info-section p {
-    font-size: 21px;
-    line-height: 1.6;
-    font-weight: bold;
-    color: black;
+    margin: 0;
+    color: #35566a;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.7;
 }
 
+.site-nav a:focus-visible,
+.choice-button:focus-visible,
+.reset-button:focus-visible {
+    outline: 3px solid var(--sunshine);
+    outline-offset: 4px;
+}
 
-/* ==========================================
-   MOBILE LAYOUT
-   ========================================== */
-
-@media screen and (max-width: 768px) {
-
-    /* NAVBAR */
-
+@media (max-width: 760px) {
     .site-nav {
-        min-height: 50px;
-        padding: 7px 10px;
+        width: calc(100% - 32px);
+        min-height: 74px;
+        gap: 10px;
     }
 
     .nav-title h2 {
-        font-size: 13px;
+        font-size: clamp(16px, 4vw, 21px);
     }
 
     .nav-title h3 {
-        font-size: 12px;
+        font-size: 10px;
+        letter-spacing: .1em;
     }
-
-    .site-nav a {
-        font-size: 12px;
-    }
-
-    /* SWITCH TO WE BARE BEARS EDITION */
 
     .pc-edition {
         display: none;
@@ -453,213 +422,149 @@ footer p {
         display: inline;
     }
 
-
-    /* GAME BACKGROUND */
-
-    .game-arena {
-        min-height: 0;
-        height: auto;
-
-        width: calc(100% - 20px);
-        margin: 0 auto;
-
-        padding: 10px 8px 20px;
-
-        background-image: url("images/mobile-game-background.jpg");
-        background-size: cover;
-        background-position: center;
-
-        border-radius: 8px;
-    }
-
-
-    /* WELCOME MESSAGE */
-
-    #greeting {
-        font-size: 21px;
-        margin: 5px 0 12px;
-    }
-
-
-    /* SCOREBOARD */
-
-    .scoreboard {
-        width: 100%;
-        max-width: 350px;
-        gap: 10px;
-        margin: 5px auto 15px;
-
-        justify-content: center;
-        align-items: center;
-        flex-wrap: nowrap;
-    }
-
-    .score-card {
-        flex: 1 1 0;
-        gap: 3px;
-    }
-
-    .score-card h2 {
-        font-size: 13px;
-        margin: 0;
-    }
-
-    .score-card p {
-        width: 45px;
-        height: 45px;
-        font-size: 21px;
-        border-width: 2px;
-    }
-
-    .vs {
-        font-size: 27px;
-    }
-
-
-    /* CHARACTERS */
-
-    .battle-characters {
-        position: relative;
-        bottom: auto;
-        left: auto;
-
-        width: 100%;
-        padding: 0;
-
-        justify-content: space-between;
-        align-items: flex-end;
-
-        margin-top: 15px;
-    }
-
-    .character {
-        width: 45%;
-    }
-
-    .character > img {
-        width: 100%;
-        height: 105px;
-    }
-
-    .choice-card {
-        margin-bottom: 5px;
-    }
-
-    .choice-card h3 {
+    .site-nav a {
+        padding: 9px 12px;
         font-size: 12px;
     }
 
-    .choice-card img {
-        width: 55px;
-        height: 55px;
+    main:not(.info-page) {
+        padding: 0 12px 16px;
     }
 
+    .game-arena {
+        min-height: 0;
+        padding: 26px 16px 20px;
+        border-radius: 24px;
+        /* Change this image path to use a separate mobile game background. */
+        background-image:
+            linear-gradient(180deg, rgba(5, 37, 65, .28), rgba(4, 33, 54, .62)),
+            url("images/RPSpcBG.png");
+        background-position: 58% center;
+    }
 
-    /* ROUND RESULT */
+    #greeting {
+        margin-bottom: 18px;
+        font-size: clamp(25px, 7vw, 36px);
+    }
+
+    .scoreboard {
+        gap: 8px;
+    }
+
+    .score-card {
+        min-width: 0;
+        gap: 6px;
+        padding: 10px 8px;
+        border-radius: 17px;
+    }
+
+    .score-card h2 {
+        font-size: clamp(12px, 3.5vw, 16px);
+    }
+
+    .score-card p {
+        width: 44px;
+        height: 44px;
+        font-size: 23px;
+    }
+
+    .vs {
+        font-size: 23px;
+    }
+
+    .battle-characters {
+        width: 100%;
+        margin: 20px 0 12px;
+        gap: 10px;
+    }
+
+    .choice-card {
+        min-height: 145px;
+        gap: 8px;
+        padding: 12px 7px;
+        border-radius: 19px;
+    }
+
+    .choice-card h3 {
+        font-size: clamp(12px, 3.5vw, 16px);
+    }
+
+    .choice-card img {
+        width: 82px;
+        height: 82px;
+    }
 
     .round-result {
-        position: relative;
-        bottom: auto;
-        left: auto;
-
-        transform: none;
-
-        width: 100%;
-        font-size: 14px;
-        margin: 12px 0;
-    }
-
-
-    /* BUTTONS */
-
-    .choice-buttons {
-        position: relative;
-        bottom: auto;
-        left: auto;
-
-        transform: none;
-
-        width: 100%;
-        gap: 8px;
-
-        margin: 15px auto 5px;
-    }
-
-    .choice-button {
-        width: 32%;
-        height: 90px;
-        border-radius: 15px;
-    }
-
-    .choice-button img {
-        width: 48px;
-        height: 48px;
-    }
-
-    .choice-button span {
+        min-height: 42px;
+        margin-bottom: 12px;
+        padding: 8px 10px;
+        border-radius: 16px;
         font-size: 13px;
     }
 
-
-    /* WIN BANNER */
-
-    .win-banner {
-        position: relative;
-
-        top: auto;
-        left: auto;
-        transform: none;
-
-        width: 95%;
-        margin: 15px auto;
-        padding: 15px;
+    .choice-buttons {
+        gap: 8px;
     }
 
-    .win-banner h2 {
-        font-size: 20px;
+    .choice-button {
+        min-height: 112px;
+        gap: 5px;
+        padding: 8px 4px;
+        border-radius: 17px;
     }
 
+    .choice-button img {
+        /* Mobile image size only; change the image files in the button src paths in index.html. */
+        width: clamp(46px, 15vw, 66px);
+        height: clamp(46px, 15vw, 66px);
+    }
 
-    /* HOW TO PLAY PAGE */
+    .choice-button span {
+        font-size: 14px;
+    }
 
     .info-page {
-        min-height: calc(100vh - 100px);
-
-        width: calc(100% - 20px);
-        margin: 0 auto;
-
-        padding: 20px 8%;
-
-        background-image: url("images/mobile-info-background.jpg");
-        background-size: cover;
-        background-position: center;
-
-        border-radius: 8px;
+        width: calc(100% - 24px);
+        min-height: calc(100svh - 100px);
+        margin-bottom: 16px;
+        padding: 30px 16px;
+        border-radius: 24px;
+        /* Change this image path to use a separate mobile instructions background. */
+        background-image:
+            linear-gradient(180deg, rgba(5, 37, 65, .34), rgba(4, 33, 54, .72)),
+            url("images/RPSpcBG.png");
+        background-position: 58% center;
     }
 
     .info-page > h1 {
-        font-size: 32px;
-        margin-bottom: 20px;
+        margin-bottom: 22px;
     }
 
     .info-content {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
+        grid-template-columns: 1fr;
+        gap: 14px;
     }
 
     .info-section {
-        padding: 5px;
+        padding: 22px;
+        border-radius: 20px;
     }
 
     .info-section h2 {
         font-size: 21px;
-        margin-bottom: 10px;
     }
 
     .info-section p {
-        font-size: 14px;
-        line-height: 1.4;
+        font-size: 15px;
+        line-height: 1.6;
     }
+}
 
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
 }
