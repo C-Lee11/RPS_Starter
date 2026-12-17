@@ -48,8 +48,24 @@ body {
     letter-spacing: .14em;
 }
 
+.pc-edition {
+    color: #f8bf09;
+}
+
 .mobile-edition {
     display: none;
+}
+
+.site-nav .how-word {
+    color: #462129;
+}
+
+.site-nav .to-word {
+    color: #2b79bc;
+}
+
+.site-nav .play-word {
+    color: #e68c23;
 }
 
 .mobile-nav-image {
@@ -413,6 +429,30 @@ main:not(.info-page) {
 
     .mobile-edition {
         display: inline;
+    }
+
+    .mobile-edition .edition-we {
+        color: #000;
+    }
+
+    .mobile-edition .edition-bare {
+        color: #f26d4d;
+    }
+
+    .mobile-edition .edition-bears {
+        color: #dcd7c8;
+    }
+
+    .site-nav .how-word {
+        color: #000;
+    }
+
+    .site-nav .to-word {
+        color: #f26d4d;
+    }
+
+    .site-nav .play-word {
+        color: #dcd7c8;
     }
 
     .mobile-nav-image {
