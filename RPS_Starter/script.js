@@ -38,8 +38,8 @@ function playRound (playerChoice) {
     console.log("computer choice is: " + computerChoice);
 
     // Reuse each move's button image in the player and computer choice cards.
-    let playerChoiceImage = document.querySelector('#choiceButtons [data-choice="' + choice + '"] img').src;
-    let computerChoiceImage = document.querySelector('#choiceButtons [data-choice="' + computerChoice + '"] img').src;
+    let playerChoiceImage = document.querySelector('#choiceButtons [data-choice="' + choice + '"] img').currentSrc;
+    let computerChoiceImage = document.querySelector('#choiceButtons [data-choice="' + computerChoice + '"] img').currentSrc;
     document.getElementById("playerImg").src = playerChoiceImage;
     document.getElementById("computerImg").src = computerChoiceImage;
 

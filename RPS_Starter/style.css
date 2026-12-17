@@ -52,6 +52,10 @@ body {
     display: none;
 }
 
+.mobile-nav-image {
+    display: none;
+}
+
 .site-nav a {
     flex-shrink: 0;
     padding: 11px 18px;
@@ -199,8 +203,8 @@ main:not(.info-page) {
 }
 
 .choice-card img {
-    width: 104px;
-    height: 104px;
+    width: 120px;
+    height: 120px;
     object-fit: contain;
 }
 
@@ -260,8 +264,8 @@ main:not(.info-page) {
 }
 
 .choice-button img {
-    width: 82px;
-    height: 82px;
+    width: 96px;
+    height: 96px;
     object-fit: contain;
     filter: drop-shadow(0 3px 2px rgba(19, 50, 74, .15));
 }
@@ -423,6 +427,14 @@ footer p {
         display: inline;
     }
 
+    .mobile-nav-image {
+        display: block;
+        width: clamp(28px, 9vw, 40px);
+        height: 44px;
+        flex: 0 0 auto;
+        object-fit: contain;
+    }
+
     .site-nav a {
         padding: 9px 12px;
         font-size: 12px;
@@ -437,10 +449,7 @@ footer p {
         padding: 26px 16px 20px;
         border-radius: 0;
         /* Mobile game background (screens 760px wide or narrower). Change the image path below. */
-        background-image:
-            linear-gradient(180deg, rgba(5, 37, 65, .28), rgba(4, 33, 54, .62)),
-            url("images/RPSpcBG.png");
-        background-position: 58% center;
+        background-image: url("images/RPS monthly website.png");
     }
 
     #greeting {
@@ -491,8 +500,8 @@ footer p {
     }
 
     .choice-card img {
-        width: 82px;
-        height: 82px;
+        width: 96px;
+        height: 96px;
     }
 
     .round-result {
@@ -516,8 +525,8 @@ footer p {
 
     .choice-button img {
         /* Mobile image size only; change the image files in the button src paths in index.html. */
-        width: clamp(46px, 15vw, 66px);
-        height: clamp(46px, 15vw, 66px);
+        width: clamp(56px, 18vw, 78px);
+        height: clamp(56px, 18vw, 78px);
     }
 
     .choice-button span {

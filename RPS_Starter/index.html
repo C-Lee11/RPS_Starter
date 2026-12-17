@@ -23,6 +23,7 @@
             </h3>
         </div>
 
+        <img class="mobile-nav-image" src="images/WeBareBearsStack.png" alt="We Bare Bears">
         <a href="howtoplay.html">How to play</a>
     </nav>
 
@@ -84,19 +85,28 @@
             <!-- PLAYER BUTTONS -->
             <section id="choiceButtons" class="choice-buttons">
 
-                <!-- Change these src paths to use different button images; the selected images also appear in the choice cards. -->
+                <!-- Desktop button images are the fallback; mobile sources also appear in the choice cards. -->
                 <button onclick="playRound('Rock')" class="choice-button rock-button" data-choice="rock">
-                    <img src="images/PatrickHouse.png" alt="Rock">
+                    <picture>
+                        <source media="(max-width: 760px)" srcset="images/GrizzBurrito.png">
+                        <img src="images/PatrickHouse.png" alt="Rock">
+                    </picture>
                     <span>Rock</span>
                 </button>
 
                 <button onclick="playRound('Paper')" class="choice-button paper-button" data-choice="paper">
-                    <img src="images/Screenshot 2026-12-11 100516.png" alt="Paper">
+                    <picture>
+                        <source media="(max-width: 760px)" srcset="images/PandaManga.png">
+                        <img src="images/Screenshot 2026-12-11 100516.png" alt="Paper">
+                    </picture>
                     <span>Paper</span>
                 </button>
 
                 <button onclick="playRound('Scissors')" class="choice-button scissors-button" data-choice="scissors">
-                    <img src="images/Spatula.png" alt="Scissors">
+                    <picture>
+                        <source media="(max-width: 760px)" srcset="images/IceAx.png">
+                        <img src="images/Spatula.png" alt="Scissors">
+                    </picture>
                     <span>Scissors</span>
                 </button>
 
