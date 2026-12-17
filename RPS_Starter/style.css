@@ -326,22 +326,10 @@ main:not(.info-page) {
     filter: brightness(1.05);
 }
 
-footer {
-    padding: 0 15px 15px;
-    color: #42677b;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: center;
-}
-
-footer p {
-    margin: 0;
-}
-
 .info-page {
-    width: min(calc(100% - 48px), 1440px);
+    width: 100%;
     min-height: calc(100svh - 120px);
-    margin: 0 auto 24px;
+    margin: 0 0 24px;
     padding: clamp(32px, 6vw, 72px);
     border: 0;
     border-radius: 0;
@@ -534,7 +522,7 @@ footer p {
     }
 
     .info-page {
-        width: calc(100% - 24px);
+        width: 100%;
         min-height: calc(100svh - 100px);
         margin-bottom: 16px;
         padding: 30px 16px;
