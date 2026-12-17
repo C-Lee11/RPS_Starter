@@ -77,6 +77,7 @@ function playRound (playerChoice) {
         }
 
         winBanner.classList.remove("d-none");
+        document.getElementById("choiceButtons").classList.add("d-none");
         let buttons = document.querySelectorAll("#choiceButtons button");
 
         for (let i = 0; i < buttons.length; i = i + 1) {
@@ -96,6 +97,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
     document.getElementById("playerImg").src = "images/mystery.svg";
     document.getElementById("computerImg").src = "images/mystery.svg";
     document.getElementById("winBanner").classList.add("d-none");
+    document.getElementById("choiceButtons").classList.remove("d-none");
 
     let buttons = document.querySelectorAll("#choiceButtons button");
 

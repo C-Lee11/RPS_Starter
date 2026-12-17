@@ -70,13 +70,13 @@ body {
 }
 
 main:not(.info-page) {
-    padding: 0 24px 24px;
+    padding: 0 0 24px;
 }
 
 .game-arena {
     position: relative;
     display: flex;
-    width: min(100%, 1440px);
+    width: 100%;
     min-height: min(800px, calc(100svh - 120px));
     margin: 0 auto;
     overflow: hidden;
@@ -84,9 +84,9 @@ main:not(.info-page) {
     align-items: center;
     padding: clamp(28px, 4vw, 52px);
     border: 0;
-    border-radius: 32px;
+    border-radius: 0;
     background-color: #087ba8;
-    /* Change this image path to replace the desktop game background. */
+    /* Desktop game background (including narrow desktop screens wider than 760px). Change the image path below. */
     background-image:
         linear-gradient(180deg, rgba(5, 37, 65, .28), rgba(4, 33, 54, .62)),
         url("images/RPSpcBG.png");
@@ -340,8 +340,9 @@ footer p {
     margin: 0 auto 24px;
     padding: clamp(32px, 6vw, 72px);
     border: 0;
-    border-radius: 32px;
+    border-radius: 0;
     background-color: #087ba8;
+    /* Desktop instructions background (including narrow desktop screens wider than 760px). Change the image path below. */
     background-image:
         linear-gradient(180deg, rgba(5, 37, 65, .34), rgba(4, 33, 54, .72)),
         url("images/RPSpcBG.png");
@@ -428,14 +429,14 @@ footer p {
     }
 
     main:not(.info-page) {
-        padding: 0 12px 16px;
+        padding: 0 0 16px;
     }
 
     .game-arena {
         min-height: 0;
         padding: 26px 16px 20px;
-        border-radius: 24px;
-        /* Change this image path to use a separate mobile game background. */
+        border-radius: 0;
+        /* Mobile game background (screens 760px wide or narrower). Change the image path below. */
         background-image:
             linear-gradient(180deg, rgba(5, 37, 65, .28), rgba(4, 33, 54, .62)),
             url("images/RPSpcBG.png");
@@ -528,8 +529,8 @@ footer p {
         min-height: calc(100svh - 100px);
         margin-bottom: 16px;
         padding: 30px 16px;
-        border-radius: 24px;
-        /* Change this image path to use a separate mobile instructions background. */
+        border-radius: 0;
+        /* Mobile instructions background (screens 760px wide or narrower). Change the image path below. */
         background-image:
             linear-gradient(180deg, rgba(5, 37, 65, .34), rgba(4, 33, 54, .72)),
             url("images/RPSpcBG.png");
