@@ -15,6 +15,17 @@ document.getElementById("playerLabel").textContent = playerName;
 let playerWins = 0;
 let computerWins = 0;
 
+function getChoiceImage(choice) {
+    let buttonImage = document.querySelector('#choiceButtons [data-choice="' + choice + '"] img');
+    let mobileSource = buttonImage.closest("picture").querySelector("source");
+
+    if (mobileSource && window.matchMedia(mobileSource.media).matches) {
+        return mobileSource.srcset;
+    }
+
+    return buttonImage.src;
+}
+
 // Run the fade with the computer
 
 function playRound (playerChoice) {
@@ -37,9 +48,9 @@ function playRound (playerChoice) {
 
     console.log("computer choice is: " + computerChoice);
 
-    // Reuse each move's button image in the player and computer choice cards.
-    let playerChoiceImage = document.querySelector('#choiceButtons [data-choice="' + choice + '"] img').currentSrc;
-    let computerChoiceImage = document.querySelector('#choiceButtons [data-choice="' + computerChoice + '"] img').currentSrc;
+    // Reuse each move's responsive button image in the choice cards.
+    let playerChoiceImage = getChoiceImage(choice);
+    let computerChoiceImage = getChoiceImage(computerChoice);
     document.getElementById("playerImg").src = playerChoiceImage;
     document.getElementById("computerImg").src = computerChoiceImage;
 
