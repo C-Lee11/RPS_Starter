@@ -5,6 +5,9 @@
     --foam: #f5fbff;
     --sunshine: #ffda62;
     --ink: #12324a;
+    --mobile-ink: #000;
+    --mobile-coral: #f26d4d;
+    --mobile-sand: #dcd7c8;
 }
 
 * {
@@ -135,6 +138,7 @@ main:not(.info-page) {
 }
 
 .score-card {
+    position: relative;
     display: flex;
     min-width: 140px;
     align-items: center;
@@ -144,8 +148,27 @@ main:not(.info-page) {
     padding: 13px 20px;
     border: 1px solid rgba(255, 255, 255, .65);
     border-radius: 22px;
-    background: rgba(245, 251, 255, .92);
+    background: linear-gradient(145deg, rgba(255, 255, 255, .98), rgba(220, 244, 249, .94));
     box-shadow: 0 10px 24px rgba(4, 29, 48, .16);
+}
+
+.score-card::before {
+    position: absolute;
+    top: 0;
+    left: 18%;
+    width: 64%;
+    height: 4px;
+    border-radius: 0 0 999px 999px;
+    background: var(--score-accent);
+    content: "";
+}
+
+.score-card:first-child {
+    --score-accent: #35bfae;
+}
+
+.score-card:last-child {
+    --score-accent: #f0a447;
 }
 
 .score-card h2 {
@@ -165,19 +188,28 @@ main:not(.info-page) {
     height: 52px;
     margin: 0;
     place-items: center;
-    border: 3px solid #d5edf1;
+    border: 3px solid var(--score-accent);
     border-radius: 50%;
-    background: white;
+    background: radial-gradient(circle at 30% 25%, #fff, #e5f3f6);
     color: var(--ocean-deep);
     font-size: 27px;
     font-weight: 1000;
+    box-shadow: 0 5px 12px rgba(8, 44, 73, .14);
 }
 
 .vs {
-    color: var(--sunshine);
-    font-size: clamp(25px, 4vw, 38px);
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    place-items: center;
+    border: 3px solid rgba(255, 255, 255, .9);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffe98d, #ffca48);
+    color: var(--ocean-deep);
+    font-size: 15px;
     font-weight: 1000;
-    text-shadow: 0 3px 8px rgba(4, 29, 48, .5);
+    box-shadow: 0 6px 16px rgba(4, 29, 48, .25);
 }
 
 .battle-characters {
@@ -197,6 +229,7 @@ main:not(.info-page) {
 }
 
 .choice-card {
+    position: relative;
     display: flex;
     width: 100%;
     min-height: 188px;
@@ -207,21 +240,62 @@ main:not(.info-page) {
     padding: 18px;
     border: 2px solid rgba(255, 255, 255, .72);
     border-radius: 26px;
-    background: rgba(245, 251, 255, .94);
+    background: linear-gradient(145deg, rgba(255, 255, 255, .98), rgba(224, 245, 248, .94));
     box-shadow: 0 14px 30px rgba(4, 29, 48, .2);
+    overflow: hidden;
+}
+
+.choice-card::before {
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(53, 191, 174, .2), transparent 70%);
+    content: "";
+    pointer-events: none;
+}
+
+.player-character .choice-card {
+    --choice-accent: #35bfae;
+    border-color: rgba(53, 191, 174, .75);
+    background: linear-gradient(145deg, rgba(250, 255, 255, .98), rgba(218, 249, 241, .95));
+}
+
+.computer-character .choice-card {
+    --choice-accent: #f0a447;
+    border-color: rgba(240, 164, 71, .8);
+    background: linear-gradient(145deg, rgba(255, 253, 247, .98), rgba(255, 239, 215, .95));
+}
+
+.computer-character .choice-card::before {
+    background: radial-gradient(circle, rgba(240, 164, 71, .22), transparent 70%);
 }
 
 .choice-card h3 {
+    position: relative;
+    z-index: 1;
     margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 3px solid var(--choice-accent, #35bfae);
     color: var(--ocean-deep);
     font-size: clamp(16px, 2vw, 20px);
     font-weight: 900;
+    text-wrap: balance;
 }
 
 .choice-card img {
+    position: relative;
+    z-index: 1;
     width: 120px;
     height: 120px;
+    padding: 8px;
+    border: 3px solid var(--choice-accent, #35bfae);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .92);
     object-fit: contain;
+    box-shadow: 0 7px 18px rgba(8, 44, 73, .16);
 }
 
 .round-result {
@@ -432,27 +506,27 @@ main:not(.info-page) {
     }
 
     .mobile-edition .edition-we {
-        color: #000;
+        color: var(--mobile-ink);
     }
 
     .mobile-edition .edition-bare {
-        color: #f26d4d;
+        color: var(--mobile-coral);
     }
 
     .mobile-edition .edition-bears {
-        color: #dcd7c8;
+        color: var(--mobile-sand);
     }
 
     .site-nav .how-word {
-        color: #000;
+        color: var(--mobile-ink);
     }
 
     .site-nav .to-word {
-        color: #f26d4d;
+        color: var(--mobile-coral);
     }
 
     .site-nav .play-word {
-        color: #dcd7c8;
+        color: var(--mobile-sand);
     }
 
     .mobile-nav-image {
@@ -494,20 +568,37 @@ main:not(.info-page) {
         gap: 6px;
         padding: 10px 8px;
         border-radius: 17px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, .98), rgba(220, 215, 200, .72));
+    }
+
+    .score-card:first-child {
+        --score-accent: var(--mobile-ink);
+    }
+
+    .score-card:last-child {
+        --score-accent: var(--mobile-coral);
     }
 
     .score-card h2 {
         font-size: clamp(12px, 3.5vw, 16px);
+        color: var(--mobile-ink);
     }
 
     .score-card p {
         width: 44px;
         height: 44px;
         font-size: 23px;
+        background: radial-gradient(circle at 30% 25%, #fff, var(--mobile-sand));
+        color: var(--mobile-ink);
     }
 
     .vs {
-        font-size: 23px;
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        background: linear-gradient(145deg, #f1eee6, var(--mobile-sand));
+        color: var(--mobile-ink);
+        font-size: 12px;
     }
 
     .battle-characters {
@@ -523,8 +614,36 @@ main:not(.info-page) {
         border-radius: 19px;
     }
 
+    .player-character .choice-card {
+        --choice-accent: var(--mobile-ink);
+        border-color: rgba(0, 0, 0, .58);
+        background: linear-gradient(145deg, rgba(255, 255, 255, .98), rgba(220, 215, 200, .72));
+    }
+
+    .computer-character .choice-card {
+        --choice-accent: var(--mobile-coral);
+        border-color: rgba(242, 109, 77, .78);
+        background: linear-gradient(145deg, rgba(255, 255, 255, .98), rgba(242, 109, 77, .16));
+    }
+
+    .player-character .choice-card::before {
+        background: radial-gradient(circle, rgba(0, 0, 0, .12), transparent 70%);
+    }
+
+    .computer-character .choice-card::before {
+        background: radial-gradient(circle, rgba(242, 109, 77, .22), transparent 70%);
+    }
+
     .choice-card h3 {
         font-size: clamp(12px, 3.5vw, 16px);
+    }
+
+    .player-character .choice-card h3 {
+        color: var(--mobile-ink);
+    }
+
+    .computer-character .choice-card h3 {
+        color: var(--mobile-coral);
     }
 
     .choice-card img {
@@ -551,6 +670,21 @@ main:not(.info-page) {
         border-radius: 17px;
     }
 
+    .rock-button {
+        border-color: rgba(255, 255, 255, .85);
+        background: linear-gradient(145deg, #454545, var(--mobile-ink));
+    }
+
+    .paper-button {
+        border-color: rgba(242, 109, 77, .85);
+        background: linear-gradient(145deg, #ffb5a3, var(--mobile-coral));
+    }
+
+    .scissors-button {
+        border-color: rgba(0, 0, 0, .35);
+        background: linear-gradient(145deg, #f3f0e9, var(--mobile-sand));
+    }
+
     .choice-button img {
         /* Mobile image size only; change the image files in the button src paths in index.html. */
         width: clamp(56px, 18vw, 78px);
@@ -558,7 +692,13 @@ main:not(.info-page) {
     }
 
     .choice-button span {
+        color: #fff;
         font-size: 14px;
+    }
+
+    .paper-button span,
+    .scissors-button span {
+        color: var(--mobile-ink);
     }
 
     .info-page {
