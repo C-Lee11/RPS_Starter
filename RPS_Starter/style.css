@@ -90,14 +90,14 @@ body {
 }
 
 main:not(.info-page) {
-    padding: 0 0 24px;
+    padding: 0;
 }
 
 .game-arena {
     position: relative;
     display: flex;
     width: 100%;
-    min-height: min(800px, calc(100svh - 120px));
+    min-height: calc(100svh - 88px);
     margin: 0 auto;
     overflow: hidden;
     flex-direction: column;
@@ -344,8 +344,8 @@ main:not(.info-page) {
 
 .info-page {
     width: 100%;
-    min-height: calc(100svh - 120px);
-    margin: 0 0 24px;
+    min-height: calc(100svh - 88px);
+    margin: 0;
     padding: clamp(32px, 6vw, 72px);
     border: 0;
     border-radius: 0;
@@ -469,11 +469,11 @@ main:not(.info-page) {
     }
 
     main:not(.info-page) {
-        padding: 0 0 16px;
+        padding: 0;
     }
 
     .game-arena {
-        min-height: 0;
+        min-height: calc(100svh - 74px);
         padding: 26px 16px 20px;
         border-radius: 0;
         /* Mobile game background (screens 760px wide or narrower). Change the image path below. */
@@ -563,8 +563,8 @@ main:not(.info-page) {
 
     .info-page {
         width: 100%;
-        min-height: calc(100svh - 100px);
-        margin-bottom: 16px;
+        min-height: calc(100svh - 74px);
+        margin-bottom: 0;
         padding: 30px 16px;
         border-radius: 0;
         /* Mobile instructions background (screens 760px wide or narrower). Change the image path below. */
