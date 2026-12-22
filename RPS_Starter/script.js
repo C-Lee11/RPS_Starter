@@ -1,14 +1,27 @@
 
-// Prompt to get the user's name or default to nac
+const defaultPlayerName = "Nicholas Antonio Carmichael";
+let playerName = defaultPlayerName;
+const nameDialog = document.getElementById("nameDialog");
+const nameForm = document.getElementById("nameForm");
+const playerNameInput = document.getElementById("playerNameInput");
 
-let playerName = prompt("What is your name?");
-
-if (playerName === "" || playerName === null) {
-    playerName = "Nicholas Antonio Carmichael";
+function setPlayerName(name) {
+    playerName = name.trim() || defaultPlayerName;
+    document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
+    document.getElementById("playerLabel").textContent = playerName;
 }
 
-document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
-document.getElementById("playerLabel").textContent = playerName;
+nameForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    setPlayerName(playerNameInput.value);
+    nameDialog.close();
+});
+
+nameDialog.addEventListener("cancel", function () {
+    setPlayerName(defaultPlayerName);
+});
+
+nameDialog.showModal();
 
 // Set scoring variables
 
@@ -77,7 +90,7 @@ function playRound (playerChoice) {
     document.getElementById("roundResult").textContent = roundResult;
 
     if (playerWins === 2 || computerWins === 2) {
-        let winBanner = document.getElementById("winBanner");
+        let winScreen = document.getElementById("winScreen");
         let winMessage = document.getElementById("winMessage");
 
         if (playerWins === 2) {
@@ -87,14 +100,10 @@ function playRound (playerChoice) {
             winMessage.textContent = "Computer wins the series!";
         }
 
-        winBanner.classList.remove("d-none");
-        document.getElementById("choiceButtons").classList.add("d-none");
-        let buttons = document.querySelectorAll("#choiceButtons button");
-
-        for (let i = 0; i < buttons.length; i = i + 1) {
-            let button = buttons[i];
-            button.disabled = true;
-        }
+        document.getElementById("winFinalScore").textContent =
+            playerName + " " + playerWins + " - " + computerWins + " Computer";
+        document.querySelector(".game-arena").classList.add("d-none");
+        winScreen.classList.remove("d-none");
     }
 }
 
@@ -107,15 +116,8 @@ document.getElementById("resetBtn").addEventListener("click", function () {
     document.getElementById("roundResult").textContent = "Pick rock, paper or scissors to start.";
     document.getElementById("playerImg").src = "images/mystery.svg";
     document.getElementById("computerImg").src = "images/mystery.svg";
-    document.getElementById("winBanner").classList.add("d-none");
-    document.getElementById("choiceButtons").classList.remove("d-none");
-
-    let buttons = document.querySelectorAll("#choiceButtons button");
-
-    for (let i = 0; i < buttons.length; i = i + 1) {
-        let button = buttons[i];
-        button.disabled = false;
-    }
+    document.getElementById("winScreen").classList.add("d-none");
+    document.querySelector(".game-arena").classList.remove("d-none");
 });
 
 

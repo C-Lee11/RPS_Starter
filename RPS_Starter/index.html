@@ -113,16 +113,27 @@
             </section>
 
 
-            <!-- WIN BANNER -->
-            <section id="winBanner" class="win-banner d-none">
-                <h2 id="winMessage">Series over!</h2>
-                <button id="resetBtn" class="reset-button">Play Again</button>
-            </section>
+        </section>
 
+        <section id="winScreen" class="win-screen d-none" aria-labelledby="winMessage">
+            <div class="win-card">
+                <p class="win-eyebrow">SERIES COMPLETE</p>
+                <h1 id="winMessage">Series over!</h1>
+                <p id="winFinalScore" class="win-final-score"></p>
+                <button id="resetBtn" class="reset-button">Play Again</button>
+            </div>
         </section>
 
     </main>
 
+    <dialog id="nameDialog" class="name-dialog" aria-labelledby="nameDialogTitle">
+        <form id="nameForm" class="name-form">
+            <h2 id="nameDialogTitle">Ready to play?</h2>
+            <label for="playerNameInput">What should we call you?</label>
+            <input id="playerNameInput" name="playerName" type="text" maxlength="24" placeholder="Player" autocomplete="given-name" autofocus>
+            <button class="name-submit" type="submit">Let's play!</button>
+        </form>
+    </dialog>
 
     <!-- JAVASCRIPT -->
     <script src="script.js"></script>
