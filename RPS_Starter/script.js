@@ -1,5 +1,6 @@
 
 let playerName = "";
+let computerName = "Computer";
 const nameDialog = document.getElementById("nameDialog");
 const nameForm = document.getElementById("nameForm");
 const playerNameInput = document.getElementById("playerNameInput");
@@ -7,44 +8,47 @@ const playerNameInput = document.getElementById("playerNameInput");
 function setPlayerName(name) {
     const enteredName = name.trim();
     if (enteredName === "") {
+        playerName = "Player";
         const randomNumber = Math.floor(Math.random() * 16);
         if (randomNumber === 0) {
-            playerName = "Mazin Abuella";
+            computerName = "Mazin Abuella";
         } else if (randomNumber === 1) {
-            playerName = "Kevin Aiello";
+            computerName = "Kevin Aiello";
         } else if (randomNumber === 2) {
-            playerName = "Nicholas Carmichael";
+            computerName = "Nicholas Carmichael";
         } else if (randomNumber === 3) {
-            playerName = "Aidar Dorzhiev";
+            computerName = "Aidar Dorzhiev";
         } else if (randomNumber === 4) {
-            playerName = "Andriy Gayduk";
+            computerName = "Andriy Gayduk";
         } else if (randomNumber === 5) {
-            playerName = "Gabriel Gibbs";
+            computerName = "Gabriel Gibbs";
         } else if (randomNumber === 6) {
-            playerName = "Nicholas Gucciardo";
+            computerName = "Nicholas Gucciardo";
         } else if (randomNumber === 7) {
-            playerName = "Leon Liang";
+            computerName = "Leon Liang";
         } else if (randomNumber === 8) {
-            playerName = "Levi Ostfeld";
+            computerName = "Levi Ostfeld";
         } else if (randomNumber === 9) {
-            playerName = "Rithish Parvatham";
+            computerName = "Rithish Parvatham";
         } else if (randomNumber === 10) {
-            playerName = "Nathaniel Randazzo";
+            computerName = "Nathaniel Randazzo";
         } else if (randomNumber === 11) {
-            playerName = "Dylan Roth";
+            computerName = "Dylan Roth";
         } else if (randomNumber === 12) {
-            playerName = "Joseph Stiglic";
+            computerName = "Joseph Stiglic";
         } else if (randomNumber === 13) {
-            playerName = "Aanya Thumuganti";
+            computerName = "Aanya Thumuganti";
         } else if (randomNumber === 14) {
-            playerName = "Aaron Wolf";
+            computerName = "Aaron Wolf";
         } else {
-            playerName = "Matthew Yau";
+            computerName = "Matthew Yau";
         }
     } else {
         playerName = enteredName;
     }
 
+    document.getElementById("computerLabel").textContent = computerName;
+    document.getElementById("computerChoiceLabel").textContent = computerName + "'s Choice";
     document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
     document.getElementById("playerLabel").textContent = playerName;
 }
@@ -120,7 +124,7 @@ function playRound (playerChoice) {
     }
     else {
         computerWins = computerWins + 1;
-        roundResult = "The computer wins this round!";
+        roundResult = computerName + " wins this round!";
     }
 
     document.getElementById("playerScore").textContent = playerWins;
@@ -135,11 +139,11 @@ function playRound (playerChoice) {
             winMessage.textContent = playerName + " wins the series!";
         }
         else {
-            winMessage.textContent = "Computer wins the series!";
+            winMessage.textContent = computerName + " wins the series!";
         }
 
         document.getElementById("winFinalScore").textContent =
-            playerName + " " + playerWins + " - " + computerWins + " Computer";
+            playerName + " " + playerWins + " - " + computerWins + " " + computerName;
         document.querySelector(".game-arena").classList.add("d-none");
         winScreen.classList.remove("d-none");
     }
