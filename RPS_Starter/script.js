@@ -1,12 +1,50 @@
 
-const defaultPlayerName = "Nicholas Antonio Carmichael";
-let playerName = defaultPlayerName;
+let playerName = "";
 const nameDialog = document.getElementById("nameDialog");
 const nameForm = document.getElementById("nameForm");
 const playerNameInput = document.getElementById("playerNameInput");
 
 function setPlayerName(name) {
-    playerName = name.trim() || defaultPlayerName;
+    const enteredName = name.trim();
+    if (enteredName === "") {
+        const randomNumber = Math.floor(Math.random() * 16);
+        if (randomNumber === 0) {
+            playerName = "Mazin Abuella";
+        } else if (randomNumber === 1) {
+            playerName = "Kevin Aiello";
+        } else if (randomNumber === 2) {
+            playerName = "Nicholas Carmichael";
+        } else if (randomNumber === 3) {
+            playerName = "Aidar Dorzhiev";
+        } else if (randomNumber === 4) {
+            playerName = "Andriy Gayduk";
+        } else if (randomNumber === 5) {
+            playerName = "Gabriel Gibbs";
+        } else if (randomNumber === 6) {
+            playerName = "Nicholas Gucciardo";
+        } else if (randomNumber === 7) {
+            playerName = "Leon Liang";
+        } else if (randomNumber === 8) {
+            playerName = "Levi Ostfeld";
+        } else if (randomNumber === 9) {
+            playerName = "Rithish Parvatham";
+        } else if (randomNumber === 10) {
+            playerName = "Nathaniel Randazzo";
+        } else if (randomNumber === 11) {
+            playerName = "Dylan Roth";
+        } else if (randomNumber === 12) {
+            playerName = "Joseph Stiglic";
+        } else if (randomNumber === 13) {
+            playerName = "Aanya Thumuganti";
+        } else if (randomNumber === 14) {
+            playerName = "Aaron Wolf";
+        } else {
+            playerName = "Matthew Yau";
+        }
+    } else {
+        playerName = enteredName;
+    }
+
     document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
     document.getElementById("playerLabel").textContent = playerName;
 }
@@ -18,7 +56,7 @@ nameForm.addEventListener("submit", function (event) {
 });
 
 nameDialog.addEventListener("cancel", function () {
-    setPlayerName(defaultPlayerName);
+    setPlayerName("");
 });
 
 nameDialog.showModal();
